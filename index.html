@@ -1,0 +1,3422 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Cia dos Eletrônicos - Sistema de Assistência Técnica</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    * { 
+      box-sizing: border-box;
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+    }
+    
+    html, body { 
+      height: 100%; 
+      margin: 0; 
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      background-attachment: fixed;
+      color: #2c3e50;
+      overflow: hidden;
+      -webkit-backface-visibility: hidden;
+      -moz-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    .login-page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      -webkit-justify-content: center;
+      -moz-justify-content: center;
+      justify-content: center;
+      -webkit-align-items: center;
+      -moz-align-items: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      flex-direction: column;
+    }
+
+    .login-page.hidden { display: none !important; }
+
+    .login-card {
+      background: white;
+      border-radius: 16px;
+      -webkit-box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      -moz-box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      padding: 48px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .login-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #667eea;
+      text-align: center;
+      margin: 0 0 8px 0;
+    }
+
+    .login-form {
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .login-input {
+      padding: 12px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      -webkit-transition: all 0.3s;
+      -moz-transition: all 0.3s;
+      transition: all 0.3s;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+
+    .login-input:focus {
+      outline: none;
+      border-color: #667eea;
+      -webkit-box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      -moz-box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .login-btn {
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      font-size: 15px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      -webkit-transition: all 0.3s;
+      -moz-transition: all 0.3s;
+      transition: all 0.3s;
+    }
+
+    .login-btn:active {
+      -webkit-transform: scale(0.98);
+      -moz-transform: scale(0.98);
+      transform: scale(0.98);
+    }
+
+    .login-error {
+      background: #ffebee;
+      color: #c62828;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .login-error.hidden { display: none; }
+
+    .app-container {
+      width: 100%;
+      height: 100%;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      flex-direction: column;
+      background: #f5f7fa;
+      overflow: hidden;
+    }
+
+    .app-container.hidden { display: none !important; }
+
+    .header {
+      background: linear-gradient(90deg, #1a237e 0%, #283593 100%);
+      color: white;
+      padding: 20px 24px;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      -moz-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      -moz-align-items: center;
+      align-items: center;
+      -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      -moz-box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      -webkit-flex-wrap: wrap;
+      -moz-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0;
+      -webkit-flex: 1;
+      -moz-flex: 1;
+      flex: 1;
+    }
+
+    .header-buttons {
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      gap: 8px;
+      -webkit-flex-wrap: wrap;
+      -moz-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+
+    .logout-btn, .tech-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      -webkit-transition: all 0.3s;
+      -moz-transition: all 0.3s;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:active, .tech-btn:active {
+      background: rgba(255,255,255,0.4);
+    }
+
+    .app-content {
+      -webkit-flex: 1;
+      -moz-flex: 1;
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 24px;
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+
+    .max-w-7xl {
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .stats-grid {
+      display: -webkit-grid;
+      display: -moz-grid;
+      display: grid;
+      -webkit-grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      -moz-grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      -moz-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-left: 5px solid #667eea;
+      -webkit-transition: -webkit-transform 0.2s;
+      -moz-transition: -moz-transform 0.2s;
+      transition: transform 0.2s;
+    }
+
+    .stat-card:active {
+      -webkit-transform: translateY(-2px);
+      -moz-transform: translateY(-2px);
+      transform: translateY(-2px);
+      -webkit-box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      -moz-box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #90a4ae;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 900;
+      color: #1a237e;
+    }
+
+    .tabs-container {
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      -moz-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+      scroll-behavior: smooth;
+      -webkit-flex-wrap: nowrap;
+      -moz-flex-wrap: nowrap;
+      flex-wrap: nowrap;
+    }
+
+    .tab-button {
+      padding: 10px 16px;
+      background: #eceff1;
+      color: #455a64;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      -webkit-transition: all 0.3s;
+      -moz-transition: all 0.3s;
+      transition: all 0.3s;
+      -webkit-flex-shrink: 0;
+      -moz-flex-shrink: 0;
+      flex-shrink: 0;
+    }
+
+    .tab-button:active {
+      background: #cfd8dc;
+    }
+
+    .tab-button.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      -webkit-box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      -moz-box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .page-content {
+      display: none;
+    }
+
+    .page-content.active {
+      display: block;
+      -webkit-animation: fadeIn 0.3s ease-in;
+      -moz-animation: fadeIn 0.3s ease-in;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @-webkit-keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @-moz-keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .form-container {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      -moz-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .form-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 24px 0;
+      color: #1a237e;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #455a64;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      -webkit-transition: all 0.3s;
+      -moz-transition: all 0.3s;
+      transition: all 0.3s;
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 1.5em;
+      padding-right: 36px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      -webkit-box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      -moz-box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .client-card {
+      background: white;
+      border-radius: 12px;
+      -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      -moz-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid #e0e0e0;
+      -webkit-transition: all 0.3s;
+      -moz-transition: all 0.3s;
+      transition: all 0.3s;
+    }
+
+    .client-card:active {
+      -webkit-box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      -moz-box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      -webkit-transform: translateY(-2px);
+      -moz-transform: translateY(-2px);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      padding: 12px 14px;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      -moz-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      -moz-align-items: center;
+      align-items: center;
+      color: white;
+      -webkit-flex-wrap: wrap;
+      -moz-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-header-left {
+      -webkit-flex: 1;
+      -moz-flex: 1;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 11px;
+      opacity: 0.9;
+      margin: 2px 0 0 0;
+    }
+
+    .card-content {
+      padding: 10px 12px;
+    }
+
+    .content-row {
+      display: -webkit-grid;
+      display: -moz-grid;
+      display: grid;
+      -webkit-grid-template-columns: 1fr 1fr;
+      -moz-grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .content-row.full {
+      -webkit-grid-template-columns: 1fr;
+      -moz-grid-template-columns: 1fr;
+      grid-template-columns: 1fr;
+    }
+
+    .content-label {
+      color: #90a4ae;
+      font-weight: 700;
+      font-size: 9px;
+      text-transform: uppercase;
+      margin-bottom: 1px;
+      letter-spacing: 0.2px;
+    }
+
+    .content-value {
+      color: #1a237e;
+      font-weight: 600;
+      word-break: break-word;
+      font-size: 11px;
+    }
+
+    .defeito-negrito {
+      font-weight: 700;
+      color: #d32f2f;
+    }
+
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      display: inline-block;
+    }
+
+    .status-pending { background: #fff3e0; color: #e65100; }
+    .status-sent { background: #e3f2fd; color: #01579b; }
+    .status-authorized { background: #e8f5e9; color: #1b5e20; }
+    .status-rejected { background: #ffebee; color: #b71c1c; }
+    .status-ready { background: #f3e5f5; color: #4a148c; }
+    .status-delivered { background: #c8e6c9; color: #1b5e20; }
+    .status-discarded { background: #f5f5f5; color: #616161; }
+
+    .date-badge {
+      display: inline-block;
+      background: #eceff1;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      color: #455a64;
+      font-weight: 600;
+    }
+
+    .tech-badge {
+      background: rgba(0,0,0,0.2);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      margin: 0;
+      display: inline-block;
+    }
+
+    .action-buttons {
+      display: -webkit-grid;
+      display: -moz-grid;
+      display: grid;
+      -webkit-grid-template-columns: 1fr 1fr;
+      -moz-grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .action-buttons.full {
+      -webkit-grid-template-columns: 1fr;
+      -moz-grid-template-columns: 1fr;
+      grid-template-columns: 1fr;
+    }
+
+    .btn {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      -webkit-transition: all 0.3s;
+      -moz-transition: all 0.3s;
+      transition: all 0.3s;
+      text-align: center;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    .btn:active {
+      -webkit-transform: scale(0.95);
+      -moz-transform: scale(0.95);
+      transform: scale(0.95);
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-success {
+      background: #43a047;
+      color: white;
+    }
+
+    .btn-warning {
+      background: #25d366;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #e53935;
+      color: white;
+    }
+
+    .btn-disabled {
+      background: #ccc;
+      color: #999;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .obs-box {
+      background: #f5f5f5;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .profit-box {
+      background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+      border: 2px solid #81c784;
+      padding: 8px;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+
+    .profit-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1b5e20;
+      margin-bottom: 2px;
+    }
+
+    .profit-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1b5e20;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #90a4ae;
+    }
+
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .empty-state-text {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      -webkit-justify-content: center;
+      -moz-justify-content: center;
+      justify-content: center;
+      -webkit-align-items: center;
+      -moz-align-items: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-backdrop.active {
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      max-width: 600px;
+      width: 100%;
+      -webkit-box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      -moz-box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 16px 0;
+      color: #1a237e;
+    }
+
+    .modal-buttons {
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+      -webkit-flex-wrap: wrap;
+      -moz-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+
+    .modal-buttons button {
+      -webkit-flex: 1;
+      -moz-flex: 1;
+      flex: 1;
+      min-width: 120px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+
+    .customer-details {
+      background: #f5f5f5;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .details-header {
+      font-size: 11px;
+      color: #90a4ae;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .details-grid {
+      display: -webkit-grid;
+      display: -moz-grid;
+      display: grid;
+      -webkit-grid-template-columns: 1fr 1fr;
+      -moz-grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .details-item {
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      -moz-flex-direction: column;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .details-label {
+      color: #666;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .details-value {
+      color: #1a237e;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      padding: 16px 24px;
+      border-radius: 8px;
+      -webkit-box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      -moz-box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 5000;
+      -webkit-animation: slideIn 0.3s ease-out;
+      -moz-animation: slideIn 0.3s ease-out;
+      animation: slideIn 0.3s ease-out;
+      max-width: 400px;
+    }
+
+    @-webkit-keyframes slideIn {
+      from {
+        opacity: 0;
+        -webkit-transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        -webkit-transform: translateX(0);
+      }
+    }
+
+    @-moz-keyframes slideIn {
+      from {
+        opacity: 0;
+        -moz-transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        -moz-transform: translateX(0);
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .notification.success {
+      border-left: 4px solid #43a047;
+      color: #1b5e20;
+    }
+
+    .notification.error {
+      border-left: 4px solid #e53935;
+      color: #b71c1c;
+    }
+
+    .orcamento-grid {
+      display: -webkit-grid;
+      display: -moz-grid;
+      display: grid;
+      -webkit-grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      -moz-grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .orcamento-card {
+      background: #f5f5f5;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .orcamento-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #90a4ae;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .orcamento-value {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1a237e;
+      word-break: break-word;
+    }
+
+    .card-header-title-row {
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      -webkit-align-items: center;
+      -moz-align-items: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+      -webkit-flex-wrap: wrap;
+      -moz-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+
+    .discarded-alert {
+      background: #f5f5f5;
+      border: 2px solid #bdbdbd;
+      color: #616161;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    th {
+      padding: 12px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 13px;
+    }
+
+    tfoot tr {
+      border-top: 2px solid #667eea;
+    }
+
+    tfoot td {
+      padding: 12px;
+      color: white;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .uppercase-field {
+      text-transform: uppercase;
+    }
+
+    .funcionario-flex-group {
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      gap: 6px;
+      -webkit-align-items: flex-start;
+      -moz-align-items: flex-start;
+      align-items: flex-start;
+      -webkit-flex-wrap: wrap;
+      -moz-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+
+    .funcionario-flex-group select {
+      -webkit-flex: 1;
+      -moz-flex: 1;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .funcionario-flex-group input {
+      -webkit-flex: 0.6;
+      -moz-flex: 0.6;
+      flex: 0.6;
+      min-width: 100px;
+    }
+
+    .tech-list {
+      display: -webkit-grid;
+      display: -moz-grid;
+      display: grid;
+      -webkit-grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      -moz-grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tech-item {
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+      padding: 12px;
+      border-radius: 8px;
+      display: -webkit-flex;
+      display: -moz-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      -moz-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      -moz-align-items: center;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      -webkit-flex-wrap: wrap;
+      -moz-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-item button {
+      background: #e53935;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+
+    .tech-item button:active {
+      background: #d32f2f;
+    }
+
+    .backup-card {
+      background: white;
+      border-radius: 12px;
+      -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      -moz-box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 20px;
+      margin-bottom: 16px;
+      border-left: 5px solid #667eea;
+    }
+
+    .backup-info {
+      display: -webkit-grid;
+      display: -moz-grid;
+      display: grid;
+      -webkit-grid-template-columns: 1fr 1fr;
+      -moz-grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .backup-stat {
+      background: #f5f5f5;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .backup-stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #90a4ae;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .backup-stat-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1a237e;
+    }
+
+    .backup-buttons-group {
+      display: -webkit-grid;
+      display: -moz-grid;
+      display: grid;
+      -webkit-grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      -moz-grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .countdown-timer {
+      font-size: 14px;
+      font-weight: 700;
+      color: #667eea;
+      padding: 12px;
+      background: #e8eaf6;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .backup-auto-msg {
+      padding: 12px;
+      background: #c8e6c9;
+      border: 2px solid #81c784;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .backup-auto-msg-title {
+      font-size: 13px;
+      color: #1b5e20;
+      font-weight: 600;
+    }
+
+    .backup-auto-msg-text {
+      font-size: 11px;
+      color: #2e7d32;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .content-row { -webkit-grid-template-columns: 1fr; -moz-grid-template-columns: 1fr; grid-template-columns: 1fr; }
+      .action-buttons { -webkit-grid-template-columns: 1fr; -moz-grid-template-columns: 1fr; grid-template-columns: 1fr; }
+      .stats-grid { -webkit-grid-template-columns: 1fr; -moz-grid-template-columns: 1fr; grid-template-columns: 1fr; }
+      .orcamento-grid { -webkit-grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); -moz-grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+      .details-grid { -webkit-grid-template-columns: 1fr; -moz-grid-template-columns: 1fr; grid-template-columns: 1fr; }
+      .funcionario-flex-group { -webkit-flex-direction: column; -moz-flex-direction: column; flex-direction: column; }
+      .funcionario-flex-group input { -webkit-flex: 1; -moz-flex: 1; flex: 1; }
+      .header-buttons { -webkit-flex-direction: column; -moz-flex-direction: column; flex-direction: column; }
+      .backup-buttons-group { -webkit-grid-template-columns: 1fr; -moz-grid-template-columns: 1fr; grid-template-columns: 1fr; }
+      .backup-info { -webkit-grid-template-columns: 1fr; -moz-grid-template-columns: 1fr; grid-template-columns: 1fr; }
+      
+      .header {
+        padding: 16px 12px;
+      }
+
+      .header h1 {
+        font-size: 20px;
+      }
+
+      .app-content {
+        padding: 12px;
+      }
+
+      .tabs-container {
+        padding: 8px;
+        gap: 4px;
+      }
+
+      .tab-button {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .form-container {
+        padding: 16px;
+      }
+
+      .form-title {
+        font-size: 18px;
+        margin-bottom: 16px;
+      }
+
+      .modal-dialog {
+        padding: 20px;
+        border-radius: 12px;
+      }
+
+      input, select, textarea {
+        font-size: 16px;
+      }
+
+      .notification {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+      }
+
+      th, td {
+        padding: 8px;
+        font-size: 11px;
+      }
+
+      th {
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 24px;
+      }
+
+      .header h1 {
+        font-size: 18px;
+      }
+
+      .stats-grid {
+        gap: 12px;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .stat-value {
+        font-size: 28px;
+      }
+
+      .form-container {
+        padding: 12px;
+      }
+
+      .card-content {
+        padding: 8px;
+      }
+
+      .btn {
+        padding: 8px;
+        font-size: 12px;
+      }
+
+      .modal-buttons button {
+        min-width: 100px;
+      }
+
+      th {
+        font-size: 9px;
+        padding: 6px;
+      }
+
+      td {
+        font-size: 10px;
+        padding: 6px;
+      }
+    }
+  </style>
+ </head>
+ <body class="h-full">
+  <div id="loginPage" class="login-page">
+   <div class="login-card">
+    <h1 class="login-title">?? Cia dos Eletrônicos</h1>
+    <form id="loginForm" onsubmit="handleLogin(event); return false;" class="login-form">
+     <div id="loginError" class="login-error hidden"></div>
+     <input type="text" id="username" class="login-input" placeholder="Usuário" required>
+     <input type="password" id="password" class="login-input" placeholder="Senha" required>
+     <button type="submit" class="login-btn">Entrar</button>
+    </form>
+   </div>
+  </div>
+
+  <div id="appContainer" class="app-container hidden">
+   <div class="header">
+    <div>
+     <h1>?? Cia dos Eletrônicos</h1>
+     <p style="font-size: 13px; opacity: 0.85; margin: 2px 0 0 0;">Sistema de Assistência Técnica</p>
+    </div>
+    <div class="header-buttons">
+     <button id="techBtn" class="tech-btn">????? Técnicos</button>
+     <button id="logoutBtn" class="logout-btn">?? Sair</button>
+    </div>
+   </div>
+
+   <div class="app-content">
+    <div class="max-w-7xl">
+     <div class="stats-grid">
+      <div class="stat-card">
+       <div class="stat-label">?? Total Cadastrados</div>
+       <div class="stat-value" id="statCadastros">0</div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-label">?? Orçamentos Enviados</div>
+       <div class="stat-value" id="statOrcamentos">0</div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-label">? Autorizados</div>
+       <div class="stat-value" id="statAutorizados">0</div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-label">?? Entregues</div>
+       <div class="stat-value" id="statEntregues">0</div>
+      </div>
+     </div>
+
+     <div class="tabs-container">
+      <button class="tab-button active" data-tab="cadastro">?? Cadastro</button>
+      <button class="tab-button" data-tab="pesquisa">?? Pesquisa</button>
+      <button class="tab-button" data-tab="orcamento">?? Orçamento</button>
+      <button class="tab-button" data-tab="autorizacao">? Autorização</button>
+      <button class="tab-button" data-tab="rejeitados">? Rejeitados</button>
+      <button class="tab-button" data-tab="conserto">?? Conserto</button>
+      <button class="tab-button" data-tab="entrega">?? Entrega</button>
+      <button class="tab-button" data-tab="entregues">?? Entregues</button>
+      <button class="tab-button" data-tab="analise">?? Análise</button>
+      <button class="tab-button" data-tab="backup">?? Backup</button>
+     </div>
+
+     <div id="page-cadastro" class="page-content active">
+      <div style="display: -webkit-grid; display: -moz-grid; display: grid; -webkit-grid-template-columns: 1fr 1fr; -moz-grid-template-columns: 1fr 1fr; grid-template-columns: 1fr 1fr; gap: 24px;">
+       <div>
+        <div class="form-container">
+         <h2 class="form-title" id="formTitle">Novo Cadastro</h2>
+         <form id="cadastroForm" onsubmit="submitCadastro(event); return false;">
+          <div class="form-group">
+           <label class="form-label">Nome do Cliente *</label>
+           <input type="text" id="nomeCliente" placeholder="Ex: João Silva" class="uppercase-field" required>
+          </div>
+          <div class="form-group">
+           <label class="form-label">Telefone *</label>
+           <input type="tel" id="telefone" placeholder="(11) 98765-4321" required>
+          </div>
+          <div class="form-group">
+           <label class="form-label">Equipamento *</label>
+           <select id="equipamento" required>
+            <option value="">Selecione...</option>
+            <option value="CELULAR">CELULAR</option>
+            <option value="NOTEBOOK">NOTEBOOK</option>
+            <option value="COMPUTADOR">COMPUTADOR</option>
+            <option value="TABLET">TABLET</option>
+            <option value="MONITOR">MONITOR</option>
+            <option value="TV">TV</option>
+            <option value="MICROONDA">MICROONDA</option>
+            <option value="FORNO ELÉTRICO">FORNO ELÉTRICO</option>
+            <option value="VENTILADOR">VENTILADOR</option>
+            <option value="OUTROS">OUTROS</option>
+           </select>
+          </div>
+          <div class="form-group">
+           <label class="form-label">Modelo *</label>
+           <input type="text" id="modelo" placeholder="Ex: iPhone 13 Pro" class="uppercase-field" required>
+          </div>
+          <div class="form-group">
+           <label class="form-label">Defeito Relatado *</label>
+           <textarea id="defeito" placeholder="Descreva o problema..." rows="4" class="uppercase-field" required></textarea>
+          </div>
+          <div class="form-group">
+           <label class="form-label">Danos Visíveis</label>
+           <textarea id="danos" placeholder="Ex: Tela trincada, botão solto, carcaça amassada..." rows="3" class="uppercase-field"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">? Cadastrar</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-danger hidden" style="width: 100%; margin-top: 8px;" onclick="cancelEdit()">? Cancelar Edição</button>
+         </form>
+        </div>
+       </div>
+       <div id="clientesListaCadastro"></div>
+      </div>
+     </div>
+
+     <div id="page-pesquisa" class="page-content">
+      <div class="form-container" style="margin-bottom: 24px;">
+       <input type="search" id="searchInput" placeholder="?? Digite o nome ou OS..." style="width: 100%;">
+       <div id="searchInfo" style="font-size: 12px; color: #90a4ae; margin-top: 8px;"></div>
+      </div>
+      <div id="clientesListaPesquisa"></div>
+     </div>
+
+     <div id="page-orcamento" class="page-content">
+      <div id="clientesListaOrcamento"></div>
+     </div>
+
+     <div id="page-autorizacao" class="page-content">
+      <div id="clientesListaAutorizacao"></div>
+     </div>
+
+     <div id="page-rejeitados" class="page-content">
+      <div id="clientesListaRejeitados"></div>
+     </div>
+
+     <div id="page-conserto" class="page-content">
+      <div id="clientesListaConserto"></div>
+     </div>
+
+     <div id="page-entrega" class="page-content">
+      <div id="clientesListaEntrega"></div>
+     </div>
+
+     <div id="page-entregues" class="page-content">
+      <div id="clientesListaEntregues"></div>
+     </div>
+
+     <div id="page-analise" class="page-content">
+      <div style="display: -webkit-grid; display: -moz-grid; display: grid; -webkit-grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); -moz-grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px;">
+       <button class="btn btn-success" onclick="exportToExcel()" style="width: 100%;">?? Excel</button>
+       <button class="btn btn-primary" onclick="exportToCSV()" style="width: 100%;">?? CSV</button>
+       <button class="btn" style="background: #5e35b1; color: white; width: 100%;" onclick="exportToJSON()">?? JSON</button>
+      </div>
+      <div id="totalGeralTop" style="display: -webkit-grid; display: -moz-grid; display: grid; -webkit-grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); -moz-grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;"></div>
+      <div class="form-container">
+       <h3 class="form-title">????? Rendimento por Técnico</h3>
+       <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <table>
+         <thead>
+          <tr>
+           <th>Técnico</th>
+           <th>Serviços</th>
+           <th>Orçado Total</th>
+           <th>Gasto Total</th>
+           <th>Lucro Total</th>
+           <th>Margem %</th>
+           <th>Rendimento Médio</th>
+          </tr>
+         </thead>
+         <tbody id="tabelaTecnicos">
+          <tr>
+           <td colspan="7" style="text-align: center; color: #999;">Nenhum dado</td>
+          </tr>
+         </tbody>
+         <tfoot id="tabelaTecnicosFooter"></tfoot>
+        </table>
+       </div>
+      </div>
+     </div>
+
+     <div id="page-backup" class="page-content">
+      <div class="form-container">
+       <h2 class="form-title">?? Backup Automático</h2>
+       
+       <div id="backupAutoMessage" class="backup-auto-msg" style="display: none;">
+        <div class="backup-auto-msg-title">? Excel gerado automaticamente!</div>
+        <div class="backup-auto-msg-text">Seu arquivo está sendo baixado...</div>
+       </div>
+
+       <div class="countdown-timer" id="countdownTimer">? Próximo backup automático em: 7 dias</div>
+       
+       <div class="backup-info">
+        <div class="backup-stat">
+         <div class="backup-stat-label">Total de Clientes</div>
+         <div class="backup-stat-value" id="backupTotalClientes">0</div>
+        </div>
+        <div class="backup-stat">
+         <div class="backup-stat-label">Último Backup</div>
+         <div class="backup-stat-value" id="backupUltimo">Nunca</div>
+        </div>
+       </div>
+
+       <div style="margin-bottom: 20px; padding: 16px; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #2196f3;">
+        <div style="font-size: 12px; color: #1565c0; font-weight: 600;">?? Sistema de Backup Automático</div>
+        <div style="font-size: 11px; color: #0d47a1; margin-top: 6px;">
+         ? Backup automático a cada 7 dias<br>
+         ? Você pode fazer backup manual a qualquer momento<br>
+         ? Todos os arquivos salvos em Excel com dados completos
+        </div>
+       </div>
+
+       <div class="backup-buttons-group">
+        <button class="btn btn-success" onclick="autoDownloadBackupExcel()" style="width: 100%; padding: 10px; font-size: 12px; font-weight: 600;">?? BACKUP GERAL (Excel)</button>
+        <button class="btn btn-primary" onclick="exportBackupCSV()" style="width: 100%; padding: 10px;">?? Backup CSV</button>
+        <button class="btn" style="background: #5e35b1; color: white; width: 100%; padding: 10px;" onclick="exportBackupJSON()">?? Backup JSON</button>
+       </div>
+
+       <div style="margin-top: 20px; padding: 16px; background: #f5f5f5; border-radius: 8px; margin-bottom: 20px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #1a237e; margin: 0 0 12px 0;">?? Histórico de Backups</h3>
+        <div id="backupHistory" style="font-size: 12px; color: #666;">
+         <div style="padding: 12px; text-align: center; color: #999;">Nenhum backup realizado ainda</div>
+        </div>
+       </div>
+
+       <h3 style="font-size: 14px; font-weight: 700; color: #1a237e; margin: 0 0 12px 0;">?? Todos os Clientes Cadastrados</h3>
+       <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <table>
+         <thead>
+          <tr>
+           <th>OS</th>
+           <th>Nome</th>
+           <th>Telefone</th>
+           <th>Equipamento</th>
+           <th>Modelo</th>
+           <th>Defeito</th>
+           <th>Data Entrada</th>
+           <th>Data Saída</th>
+           <th>Status</th>
+          </tr>
+         </thead>
+         <tbody id="backupClientesTabela">
+          <tr>
+           <td colspan="9" style="text-align: center; color: #999;">Carregando...</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div id="confirmDialog" class="modal-backdrop">
+   <div class="modal-dialog">
+    <h3 class="modal-title">Confirmar</h3>
+    <p id="confirmMessage" style="color: #666; margin-bottom: 16px;"></p>
+    <div class="modal-buttons">
+     <button id="confirmCancel" class="btn btn-danger">Cancelar</button>
+     <button id="confirmOk" class="btn btn-success">Confirmar</button>
+    </div>
+   </div>
+  </div>
+
+  <div id="techModal" class="modal-backdrop">
+   <div class="modal-dialog">
+    <h3 class="modal-title">????? Gerenciar Técnicos</h3>
+    <div class="form-group">
+     <label class="form-label">Adicionar Novo Técnico *</label>
+     <div style="display: -webkit-flex; display: -moz-flex; display: flex; gap: 8px;">
+      <input type="text" id="newTechInput" placeholder="Nome completo" class="uppercase-field" style="-webkit-flex: 1; -moz-flex: 1; flex: 1;">
+      <button id="addTechBtn" class="btn btn-success" style="flex: 0 0 auto;">? Adicionar</button>
+     </div>
+    </div>
+    <div class="form-group">
+     <label class="form-label">Técnicos Cadastrados</label>
+     <div class="tech-list" id="techList"></div>
+    </div>
+    <div class="modal-buttons">
+     <button id="techModalClose" class="btn btn-primary" style="background: #667eea;">?? Fechar</button>
+    </div>
+   </div>
+  </div>
+
+  <div id="orcamentoModal" class="modal-backdrop">
+   <div class="modal-dialog">
+    <h3 class="modal-title">?? Enviar Orçamento</h3>
+    <div id="modalClientName" class="customer-details">
+     <div class="details-header">?? Detalhes do Cliente</div>
+     <div class="details-grid">
+      <div class="details-item">
+       <span class="details-label">Cliente</span>
+       <span class="details-value" id="modalClienteNome">-</span>
+      </div>
+      <div class="details-item">
+       <span class="details-label">Telefone</span>
+       <span class="details-value" id="modalClienteTel">-</span>
+      </div>
+      <div class="details-item">
+       <span class="details-label">Equipamento</span>
+       <span class="details-value" id="modalClienteEquip">-</span>
+      </div>
+      <div class="details-item">
+       <span class="details-label">Modelo</span>
+       <span class="details-value" id="modalClienteModelo">-</span>
+      </div>
+     </div>
+     <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #ddd;">
+      <div class="details-label">Defeito</div>
+      <div class="details-value" style="color: #d32f2f; margin-top: 4px;" id="modalClienteDefeito">-</div>
+     </div>
+     <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #ddd;">
+      <div class="details-label">Ordem de Serviço</div>
+      <div class="details-value" style="margin-top: 4px;" id="modalClienteOS">-</div>
+     </div>
+    </div>
+    <div class="form-group">
+     <label class="form-label">Técnico Responsável *</label>
+     <select id="tecnicoOrcamentoInput" required></select>
+    </div>
+    <div class="form-group">
+     <label class="form-label">Valor do Orçamento (R$) *</label>
+     <input type="number" id="valorOrcamentoInput" placeholder="0.00" step="0.01" required>
+    </div>
+    <div class="form-group">
+     <label class="form-label">Valor Gasto (R$) *</label>
+     <input type="number" id="valorGastoInput" placeholder="0.00" step="0.01" required>
+    </div>
+    <div class="modal-buttons">
+     <button id="modalCancel" class="btn btn-danger">Cancelar</button>
+     <button id="modalConfirm" class="btn btn-success">?? Enviar via WhatsApp</button>
+    </div>
+   </div>
+  </div>
+
+  <script>
+    let allClients = [];
+    let editingClientId = null;
+    let usedOrders = new Set();
+    let currentUser = null;
+    let backupHistory = [];
+    let lastBackupDate = null;
+
+    const VALID_USER = 'ciadoseletronicos';
+    const VALID_PASS = 'cia12345';
+    const BACKUP_INTERVAL = 7 * 24 * 60 * 60 * 1000;
+    let TECHNICIANS = ['Rochester Lopes', 'Royther Lopes', 'Emilene Lopes'];
+    let EMPLOYEES = ['Rochester Lopes', 'Royther Lopes', 'Emilene Lopes', 'Maria Clara'];
+
+    function loadTechniciansAndEmployees() {
+      const savedTechs = localStorage.getItem('systemTechnicians');
+      const savedEmps = localStorage.getItem('systemEmployees');
+      const savedBackupDate = localStorage.getItem('lastBackupDate');
+      const savedBackupHistory = localStorage.getItem('backupHistory');
+      if (savedTechs) TECHNICIANS = JSON.parse(savedTechs);
+      if (savedEmps) EMPLOYEES = JSON.parse(savedEmps);
+      if (savedBackupDate) lastBackupDate = new Date(savedBackupDate);
+      if (savedBackupHistory) backupHistory = JSON.parse(savedBackupHistory);
+      updateTechDropdowns();
+      updateBackupUI();
+      startBackupCountdown();
+    }
+
+    function saveTechniciansAndEmployees() {
+      localStorage.setItem('systemTechnicians', JSON.stringify(TECHNICIANS));
+      localStorage.setItem('systemEmployees', JSON.stringify(EMPLOYEES));
+    }
+
+    function updateBackupUI() {
+      const totalClientes = allClients.filter(c => c.status !== 'nao_autorizado' || c.is_rejected === 'true').length;
+      document.getElementById('backupTotalClientes').textContent = totalClientes;
+      
+      if (lastBackupDate) {
+        document.getElementById('backupUltimo').textContent = formatDateTime(lastBackupDate.toISOString());
+      } else {
+        document.getElementById('backupUltimo').textContent = 'Nunca';
+      }
+
+      const historyDiv = document.getElementById('backupHistory');
+      if (backupHistory.length > 0) {
+        historyDiv.innerHTML = backupHistory.map((backup, idx) => `
+          <div style="padding: 8px; border-bottom: 1px solid #ddd; display: -webkit-flex; display: -moz-flex; display: flex; -webkit-justify-content: space-between; -moz-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; -moz-align-items: center; align-items: center;">
+            <span>?? ${backup.date} - ${backup.format.toUpperCase()} - ${backup.clients} clientes</span>
+            <span style="font-size: 10px; color: #999;">${backup.time}</span>
+          </div>
+        `).join('');
+      } else {
+        historyDiv.innerHTML = '<div style="padding: 12px; text-align: center; color: #999;">Nenhum backup realizado ainda</div>';
+      }
+
+      renderBackupClientsTable();
+    }
+
+    function renderBackupClientsTable() {
+      const tabelaDiv = document.getElementById('backupClientesTabela');
+      
+      if (allClients.length === 0) {
+        tabelaDiv.innerHTML = '<tr><td colspan="9" style="text-align: center; color: #999;">Nenhum cliente cadastrado</td></tr>';
+        return;
+      }
+
+      const rows = allClients.map(c => {
+        const dataEntrada = formatDate(c.data_entrada);
+        const dataSaida = c.data_entrega ? formatDate(c.data_entrega) : (c.data_saida ? formatDate(c.data_saida) : '-');
+        const statusMap = {
+          'aguardando_orcamento': 'Aguardando',
+          'orcamento_enviado': 'Enviado',
+          'autorizado': 'Autorizado',
+          'nao_autorizado': 'Rejeitado',
+          'aguardando_entrega': 'Pronto',
+          'entregue': 'Entregue'
+        };
+        const status = statusMap[c.status] || 'Não Especificado';
+
+        return `
+          <tr>
+            <td><strong>${c.ordem_servico}</strong></td>
+            <td>${escape(c.nome_cliente)}</td>
+            <td>${escape(c.telefone)}</td>
+            <td>${escape(c.equipamento)}</td>
+            <td>${escape(c.modelo)}</td>
+            <td>${escape(c.defeito.substring(0, 30))}${c.defeito.length > 30 ? '...' : ''}</td>
+            <td>${dataEntrada}</td>
+            <td>${dataSaida}</td>
+            <td><span class="status-badge ${c.status === 'entregue' ? 'status-delivered' : c.status === 'autorizado' ? 'status-authorized' : c.status === 'orcamento_enviado' ? 'status-sent' : 'status-pending'}">${status}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      tabelaDiv.innerHTML = rows;
+    }
+
+    function startBackupCountdown() {
+      const updateCountdown = () => {
+        if (lastBackupDate) {
+          const nextBackup = new Date(lastBackupDate.getTime() + BACKUP_INTERVAL);
+          const now = new Date();
+          const timeLeft = nextBackup - now;
+
+          if (timeLeft > 0) {
+            const days = Math.floor(timeLeft / (24 * 60 * 60 * 1000));
+            const hours = Math.floor((timeLeft % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+            const minutes = Math.floor((timeLeft % (60 * 60 * 1000)) / (60 * 1000));
+            document.getElementById('countdownTimer').innerHTML = `? Próximo backup automático em: ${days}d ${hours}h ${minutes}m`;
+          } else {
+            document.getElementById('countdownTimer').innerHTML = `?? Backup automático vencido! Faça um backup agora.`;
+          }
+        } else {
+          document.getElementById('countdownTimer').innerHTML = `?? Nenhum backup realizado ainda. Faça o primeiro backup agora!`;
+        }
+      };
+
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+    }
+
+    function saveBackup(format, totalClients) {
+      const now = new Date();
+      const backup = {
+        date: formatDate(now.toISOString()),
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        format: format,
+        clients: totalClients
+      };
+      backupHistory.unshift(backup);
+      if (backupHistory.length > 30) backupHistory.pop();
+
+      lastBackupDate = now;
+      localStorage.setItem('lastBackupDate', lastBackupDate.toISOString());
+      localStorage.setItem('backupHistory', JSON.stringify(backupHistory));
+      updateBackupUI();
+      startBackupCountdown();
+    }
+
+    function addTechnician(name) {
+      const cleanName = name.trim().toUpperCase();
+      if (cleanName && !TECHNICIANS.includes(cleanName)) {
+        TECHNICIANS.push(cleanName);
+        EMPLOYEES.push(cleanName);
+        saveTechniciansAndEmployees();
+        updateTechDropdowns();
+        renderTechList();
+        return true;
+      }
+      return false;
+    }
+
+    function removeTechnician(name) {
+      const idx = TECHNICIANS.indexOf(name);
+      if (idx > -1 && TECHNICIANS.length > 3) {
+        TECHNICIANS.splice(idx, 1);
+        EMPLOYEES = EMPLOYEES.filter(e => e !== name);
+        saveTechniciansAndEmployees();
+        updateTechDropdowns();
+        renderTechList();
+        return true;
+      }
+      return false;
+    }
+
+    function updateTechDropdowns() {
+      const selects = document.querySelectorAll('[data-tech-select]');
+      selects.forEach(select => {
+        const currentValue = select.value;
+        select.innerHTML = '<option value="">Selecione...</option>';
+        TECHNICIANS.forEach(tech => {
+          const opt = document.createElement('option');
+          opt.value = tech;
+          opt.textContent = tech;
+          if (currentValue === tech) opt.selected = true;
+          select.appendChild(opt);
+        });
+      });
+    }
+
+    function renderTechList() {
+      const list = document.getElementById('techList');
+      list.innerHTML = '';
+      TECHNICIANS.forEach(tech => {
+        const item = document.createElement('div');
+        item.className = 'tech-item';
+        const canDelete = TECHNICIANS.length > 3;
+        item.innerHTML = `
+          <span>${tech}</span>
+          <button type="button" ${!canDelete ? 'disabled' : ''} onclick="removeTech('${tech}')" style="${!canDelete ? 'opacity: 0.5; cursor: not-allowed;' : ''}">???</button>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function removeTech(name) {
+      if (confirm(`Remover técnico ${name}?`)) {
+        if (removeTechnician(name)) {
+          showNotification(`? ${name} removido!`, 'success');
+        } else {
+          showNotification('?? Não é possível remover (mínimo 3 técnicos)', 'error');
+        }
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const errorDiv = document.getElementById('loginError');
+
+      if (user === VALID_USER && pass === VALID_PASS) {
+        currentUser = user;
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('appContainer').classList.remove('hidden');
+        document.getElementById('loginForm').reset();
+        loadTechniciansAndEmployees();
+        initializeApp();
+      } else {
+        errorDiv.textContent = '? Usuário ou senha inválida!';
+        errorDiv.classList.remove('hidden');
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('appContainer').classList.add('hidden');
+      document.getElementById('loginPage').classList.remove('hidden');
+      document.getElementById('loginForm').reset();
+    }
+
+    function escape(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function formatDate(isoDate) {
+      if (!isoDate) return '--/--/----';
+      const date = new Date(isoDate);
+      const d = String(date.getDate()).padStart(2, '0');
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const y = date.getFullYear();
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatDateTime(isoDate) {
+      if (!isoDate) return '--/--/---- --:--';
+      const date = new Date(isoDate);
+      const d = String(date.getDate()).padStart(2, '0');
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const y = date.getFullYear();
+      const h = String(date.getHours()).padStart(2, '0');
+      const min = String(date.getMinutes()).padStart(2, '0');
+      return `${d}/${m}/${y} ${h}:${min}`;
+    }
+
+    function getGreeting() {
+      const hour = new Date().getHours();
+      if (hour < 12) return '?? Bom dia';
+      if (hour < 18) return '?? Boa tarde';
+      return '?? Boa noite';
+    }
+
+    function showNotification(message, type) {
+      const notif = document.createElement('div');
+      notif.className = `notification ${type}`;
+      notif.textContent = message;
+      document.body.appendChild(notif);
+      setTimeout(() => notif.remove(), 3000);
+    }
+
+    function gerarOrdenServico() {
+      let ordem;
+      do {
+        ordem = String(Math.floor(Math.random() * 900000) + 100000);
+      } while (usedOrders.has(ordem));
+      usedOrders.add(ordem);
+      return ordem;
+    }
+
+    function showConfirmDialog(message) {
+      return new Promise((resolve) => {
+        const dialog = document.getElementById('confirmDialog');
+        const msgDiv = document.getElementById('confirmMessage');
+        const okBtn = document.getElementById('confirmOk');
+        const cancelBtn = document.getElementById('confirmCancel');
+
+        msgDiv.textContent = message;
+        dialog.classList.add('active');
+
+        const cleanup = () => {
+          dialog.classList.remove('active');
+          okBtn.removeEventListener('click', handleOk);
+          cancelBtn.removeEventListener('click', handleCancel);
+        };
+
+        const handleOk = () => {
+          cleanup();
+          resolve(true);
+        };
+
+        const handleCancel = () => {
+          cleanup();
+          resolve(false);
+        };
+
+        okBtn.addEventListener('click', handleOk);
+        cancelBtn.addEventListener('click', handleCancel);
+      });
+    }
+
+    async function submitCadastro(e) {
+  e.preventDefault();
+
+  const nome = document.getElementById('nomeCliente').value.trim().toUpperCase();
+  const telefone = document.getElementById('telefone').value.trim();
+  const equipamento = document.getElementById('equipamento').value;
+  const modelo = document.getElementById('modelo').value.trim().toUpperCase();
+  const defeito = document.getElementById('defeito').value.trim().toUpperCase();
+  const danos = document.getElementById('danos').value.trim().toUpperCase();
+
+  if (!nome || !telefone || !equipamento || !modelo || !defeito) {
+    alert("Preencha todos os campos obrigatórios.");
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from("clientes")
+    .insert([
+      {
+        ordem_servico: Math.floor(Math.random() * 900000 + 100000).toString(),
+        nome_cliente: nome,
+        telefone,
+        equipamento,
+        modelo,
+        defeito,
+        danos,
+        status: "aguardando_orcamento",
+        data_entrada: new Date()
+      }
+    ]);
+
+  if (error) {
+    console.error(error);
+    alert("Erro ao salvar.");
+    return;
+  }
+
+  alert("Cliente cadastrado com sucesso!");
+  document.getElementById("cadastroForm").reset();
+}
+
+
+    function cancelEdit() {
+      editingClientId = null;
+      document.getElementById('formTitle').textContent = 'Novo Cadastro';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      document.getElementById('cadastroForm').reset();
+    }
+
+    function renderAllPages() {
+      renderPageCadastro();
+      renderPageOrcamento();
+      renderPageAutorizacao();
+      renderPageRejeitados();
+      renderPageConserto();
+      renderPageEntrega();
+      renderPageEntregues();
+      renderPageAnalise();
+      updateStats();
+      updateBackupUI();
+    }
+
+    function updateStats() {
+      const validos = allClients.filter(c => c.status !== 'nao_autorizado' || (c.status === 'entregue' && c.is_rejected === 'true'));
+      document.getElementById('statCadastros').textContent = validos.filter(c => !c.id_venda).length;
+      document.getElementById('statOrcamentos').textContent = validos.filter(c => c.status === 'orcamento_enviado').length;
+      document.getElementById('statAutorizados').textContent = validos.filter(c => ['autorizado', 'aguardando_entrega', 'entregue'].includes(c.status)).length;
+      document.getElementById('statEntregues').textContent = validos.filter(c => c.status === 'entregue').length;
+    }
+
+    function renderPageCadastro() {
+      const container = document.getElementById('clientesListaCadastro');
+      const clients = allClients.filter(c => c.status === 'aguardando_orcamento');
+
+      if (clients.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">??</div><div class="empty-state-text">Nenhum cliente</div></div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      clients.forEach(client => {
+        container.appendChild(createCardCadastro(client));
+      });
+    }
+
+    function createCardCadastro(client) {
+      const card = document.createElement('div');
+      card.className = 'client-card';
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <h4 class="card-title">${escape(client.nome_cliente)}</h4>
+            <p class="card-subtitle">${escape(client.telefone)}</p>
+          </div>
+          <span class="tech-badge">OS: ${client.ordem_servico}</span>
+        </div>
+        <div class="card-content">
+          <div class="content-row">
+            <div>
+              <div class="content-label">Equipamento</div>
+              <div class="content-value">${escape(client.equipamento)}</div>
+            </div>
+            <div>
+              <div class="content-label">Modelo</div>
+              <div class="content-value">${escape(client.modelo)}</div>
+            </div>
+          </div>
+          <div class="content-row full">
+            <div>
+              <div class="content-label">Defeito</div>
+              <div class="content-value defeito-negrito">${escape(client.defeito)}</div>
+            </div>
+          </div>
+          ${client.danos ? `<div class="content-row full">
+            <div>
+              <div class="content-label">Danos</div>
+              <div class="content-value">${escape(client.danos)}</div>
+            </div>
+          </div>` : ''}
+          <div class="content-row full" style="margin-bottom: 0; margin-top: 4px;">
+            <div style="display: -webkit-flex; display: -moz-flex; display: flex; gap: 4px; -webkit-align-items: center; -moz-align-items: center; align-items: center;">
+              <span class="date-badge">?? ${formatDate(client.data_entrada)}</span>
+              <span class="status-badge status-pending">AGUARDANDO</span>
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-primary" onclick="editarCliente('${client.__backendId}')">?? Editar</button>
+            <button class="btn btn-success" onclick="mostrarEtiqueta('${client.__backendId}')">??? Imprimir</button>
+          </div>
+          <button class="btn btn-danger" style="width: 100%; margin-top: 4px;" onclick="deletarCliente('${client.__backendId}')">??? Deletar</button>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function editarCliente(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      editingClientId = backendId;
+      document.getElementById('formTitle').textContent = 'Editar Cliente';
+      document.getElementById('nomeCliente').value = client.nome_cliente;
+      document.getElementById('telefone').value = client.telefone;
+      document.getElementById('equipamento').value = client.equipamento;
+      document.getElementById('modelo').value = client.modelo;
+      document.getElementById('defeito').value = client.defeito;
+      document.getElementById('danos').value = client.danos || '';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      goToPage('cadastro');
+    }
+
+    async function deletarCliente(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      if (await showConfirmDialog(`Deletar ${client.nome_cliente}?`)) {
+        const result = await window.dataSdk.delete(client);
+        if (result.isOk) {
+          showNotification('? Cliente removido!', 'success');
+        }
+      }
+    }
+
+    function mostrarEtiqueta(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      const dataEntrada = new Date(client.data_entrada);
+      const data = formatDate(client.data_entrada);
+      const hora = `${String(dataEntrada.getHours()).padStart(2, '0')}:${String(dataEntrada.getMinutes()).padStart(2, '0')}`;
+
+      const etiquetaHTML = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <style>
+            * { margin: 0; padding: 0; -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; }
+            html, body { width: 100%; height: 100%; }
+            body {
+              font-family: Arial, sans-serif;
+              background: #f5f5f5;
+              display: -webkit-flex; display: -moz-flex; display: flex;
+              -webkit-align-items: flex-start;
+              -moz-align-items: flex-start;
+              align-items: flex-start;
+              -webkit-justify-content: center;
+              -moz-justify-content: center;
+              justify-content: center;
+              padding: 15px 5px;
+              min-height: 100vh;
+            }
+            .etiqueta {
+              width: 90mm;
+              height: 50mm;
+              border: 1px solid #222;
+              padding: 2.5mm;
+              background: white;
+              display: -webkit-flex; display: -moz-flex; display: flex;
+              -webkit-flex-direction: column;
+              -moz-flex-direction: column;
+              flex-direction: column;
+              font-size: 8pt;
+              font-family: Arial, sans-serif;
+              line-height: 1.2;
+              -webkit-box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+              -moz-box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+              box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+            .header {
+              text-align: center;
+              font-weight: bold;
+              font-size: 10pt;
+              font-family: Arial, sans-serif;
+              letter-spacing: 0.4px;
+              margin-bottom: 0.8mm;
+              padding-bottom: 0.6mm;
+              border-bottom: 1px solid #222;
+            }
+            .os-box {
+              text-align: center;
+              font-weight: bold;
+              font-size: 11pt;
+              font-family: Arial, sans-serif;
+              margin-bottom: 0.8mm;
+              padding: 0.8mm;
+              background: #fafafa;
+              border: 1px solid #222;
+            }
+            .dados {
+              -webkit-flex: 1;
+              -moz-flex: 1;
+              flex: 1;
+              overflow: hidden;
+              display: -webkit-flex; display: -moz-flex; display: flex;
+              -webkit-flex-direction: column;
+              -moz-flex-direction: column;
+              flex-direction: column;
+              -webkit-justify-content: flex-start;
+              -moz-justify-content: flex-start;
+              justify-content: flex-start;
+              gap: 0.4mm;
+            }
+            .linha {
+              display: -webkit-grid; display: -moz-grid; display: grid;
+              -webkit-grid-template-columns: 1fr 1fr;
+              -moz-grid-template-columns: 1fr 1fr;
+              grid-template-columns: 1fr 1fr;
+              gap: 1.2mm;
+            }
+            .linha.full {
+              -webkit-grid-template-columns: 1fr;
+              -moz-grid-template-columns: 1fr;
+              grid-template-columns: 1fr;
+            }
+            .campo {
+              display: -webkit-flex; display: -moz-flex; display: flex;
+              -webkit-flex-direction: column;
+              -moz-flex-direction: column;
+              flex-direction: column;
+              gap: 0.1mm;
+            }
+            .label {
+              font-weight: bold;
+              font-size: 7pt;
+              font-family: Arial, sans-serif;
+              color: #333;
+              text-transform: uppercase;
+              letter-spacing: 0.1px;
+            }
+            .valor {
+              font-size: 7pt;
+              font-family: Arial, sans-serif;
+              color: #000;
+              word-break: break-word;
+              line-height: 1.1;
+            }
+            .defeito-valor {
+              color: #d32f2f;
+              font-weight: bold;
+              font-size: 7pt;
+              font-family: Arial, sans-serif;
+            }
+            .danos-valor {
+              color: #555;
+              font-size: 7pt;
+              font-family: Arial, sans-serif;
+            }
+            .rodape {
+              display: -webkit-grid; display: -moz-grid; display: grid;
+              -webkit-grid-template-columns: 1fr 1fr;
+              -moz-grid-template-columns: 1fr 1fr;
+              grid-template-columns: 1fr 1fr;
+              gap: 1.2mm;
+              padding-top: 0.6mm;
+              border-top: 1px solid #222;
+              margin-top: 0.4mm;
+            }
+            .rodape-item {
+              text-align: center;
+              font-size: 7pt;
+              font-family: Arial, sans-serif;
+              font-weight: bold;
+              line-height: 1.2;
+            }
+            @media print {
+              body { margin: 0; padding: 0; background: white; }
+              .etiqueta { margin: 0; -webkit-box-shadow: none; -moz-box-shadow: none; box-shadow: none; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="etiqueta">
+            <div class="header">CIA DOS ELETRÔNICOS</div>
+            <div class="os-box">OS ${client.ordem_servico}</div>
+            <div class="dados">
+              <div class="linha">
+                <div class="campo">
+                  <div class="label">Cliente</div>
+                  <div class="valor">${escape(client.nome_cliente)}</div>
+                </div>
+                <div class="campo">
+                  <div class="label">Telefone</div>
+                  <div class="valor">${escape(client.telefone)}</div>
+                </div>
+              </div>
+              <div class="linha">
+                <div class="campo">
+                  <div class="label">Equipamento</div>
+                  <div class="valor">${escape(client.equipamento)}</div>
+                </div>
+                <div class="campo">
+                  <div class="label">Modelo</div>
+                  <div class="valor">${escape(client.modelo)}</div>
+                </div>
+              </div>
+              <div class="linha full">
+                <div class="campo">
+                  <div class="label">Defeito</div>
+                  <div class="defeito-valor">${escape(client.defeito)}</div>
+                </div>
+              </div>
+              ${client.danos ? `<div class="linha full">
+                <div class="campo">
+                  <div class="label">Danos Visíveis</div>
+                  <div class="danos-valor">${escape(client.danos)}</div>
+                </div>
+              </div>` : ''}
+              <div class="linha">
+                <div class="campo">
+                  <div class="label">Entrada</div>
+                  <div class="valor">${data} ${hora}</div>
+                </div>
+                <div class="campo">
+                  <div class="label">Status</div>
+                  <div class="valor" style="font-weight: bold;">AGUARDANDO<br>ORÇAMENTO</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+
+      const printWindow = window.open('', '', 'width=800,height=900');
+      printWindow.document.write(etiquetaHTML);
+      printWindow.document.close();
+      
+      setTimeout(() => {
+        printWindow.print();
+      }, 250);
+    }
+
+    function renderPageOrcamento() {
+      const container = document.getElementById('clientesListaOrcamento');
+      const clients = allClients.filter(c => c.status === 'aguardando_orcamento');
+
+      if (clients.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">??</div><div class="empty-state-text">Nenhum cliente</div></div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      clients.forEach(client => {
+        container.appendChild(createCardOrcamento(client));
+      });
+    }
+
+    function createCardOrcamento(client) {
+      const card = document.createElement('div');
+      card.className = 'client-card';
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <h4 class="card-title">${escape(client.nome_cliente)}</h4>
+            <p class="card-subtitle">${escape(client.telefone)}</p>
+          </div>
+          <span class="tech-badge">OS: ${client.ordem_servico}</span>
+        </div>
+        <div class="card-content">
+          <div class="orcamento-grid">
+            <div class="orcamento-card">
+              <div class="orcamento-label">Equipamento</div>
+              <div class="orcamento-value">${escape(client.equipamento)}</div>
+            </div>
+            <div class="orcamento-card">
+              <div class="orcamento-label">Modelo</div>
+              <div class="orcamento-value">${escape(client.modelo)}</div>
+            </div>
+            <div class="orcamento-card" style="grid-column: 1 / -1;">
+              <div class="orcamento-label">Defeito</div>
+              <div class="orcamento-value defeito-negrito">${escape(client.defeito)}</div>
+            </div>
+            ${client.danos ? `<div class="orcamento-card" style="grid-column: 1 / -1;">
+              <div class="orcamento-label">Danos</div>
+              <div class="orcamento-value">${escape(client.danos)}</div>
+            </div>` : ''}
+          </div>
+          <button class="btn btn-warning" style="width: 100%; margin-top: 6px;" onclick="abrirModalOrcamento('${client.__backendId}')">?? Enviar Orçamento</button>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function abrirModalOrcamento(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      document.getElementById('modalClienteNome').textContent = escape(client.nome_cliente);
+      document.getElementById('modalClienteTel').textContent = escape(client.telefone);
+      document.getElementById('modalClienteEquip').textContent = escape(client.equipamento);
+      document.getElementById('modalClienteModelo').textContent = escape(client.modelo);
+      document.getElementById('modalClienteDefeito').textContent = escape(client.defeito);
+      document.getElementById('modalClienteOS').textContent = client.ordem_servico;
+
+      const techSelect = document.getElementById('tecnicoOrcamentoInput');
+      techSelect.setAttribute('data-tech-select', 'true');
+      techSelect.innerHTML = '<option value="">Selecione...</option>';
+      TECHNICIANS.forEach(tech => {
+        const opt = document.createElement('option');
+        opt.value = tech;
+        opt.textContent = tech;
+        if (client.tecnico_orcamento === tech) opt.selected = true;
+        techSelect.appendChild(opt);
+      });
+
+      document.getElementById('valorOrcamentoInput').value = client.valor_orcamento || '';
+      document.getElementById('valorGastoInput').value = client.valor_gasto || '';
+
+      const modal = document.getElementById('orcamentoModal');
+      modal.classList.add('active');
+
+      const confirmBtn = document.getElementById('modalConfirm');
+      const cancelBtn = document.getElementById('modalCancel');
+
+      const handleConfirm = async () => {
+        const tecnico = document.getElementById('tecnicoOrcamentoInput').value.trim();
+        const orcamento = document.getElementById('valorOrcamentoInput').value.trim();
+        const gasto = document.getElementById('valorGastoInput').value.trim();
+
+        if (!tecnico || !orcamento || parseFloat(orcamento) <= 0 || !gasto || parseFloat(gasto) < 0) {
+          showNotification('?? Preencha todos os campos obrigatórios!', 'error');
+          return;
+        }
+
+        const greeting = getGreeting();
+        const dataOrcamento = new Date().toISOString();
+        
+        const mensagem = `${greeting},\n\nSegue orçamento da Cia dos Eletrônicos:\n\n?? Equipamento: ${client.equipamento}\n?? Modelo: ${client.modelo}\n?? Defeito: ${client.defeito}\n?? Valor do Orçamento: R$ ${parseFloat(orcamento).toFixed(2)}\n\n?? Ordem de Serviço: ${client.ordem_servico}\n?? Cliente: ${client.nome_cliente}\n?? Telefone do Cliente: ${client.telefone}\n\nAtenciosamente,\n*${tecnico}* - Cia dos Eletrônicos ??`;
+
+        const result = await window.dataSdk.update({
+          ...client,
+          tecnico_orcamento: tecnico,
+          valor_orcamento: orcamento,
+          valor_gasto: gasto,
+          status: 'orcamento_enviado',
+          data_orcamento: dataOrcamento,
+          emilene_enviou: 'true'
+        });
+
+        if (result.isOk) {
+          modal.classList.remove('active');
+          showNotification('? Orçamento salvo! Abrindo WhatsApp...', 'success');
+
+          const mensagemEncoded = encodeURIComponent(mensagem);
+          window.open(`whatsapp://send?text=${mensagemEncoded}`, '_blank');
+
+          cleanup();
+        }
+      };
+
+      const handleCancel = () => {
+        modal.classList.remove('active');
+        cleanup();
+      };
+
+      const cleanup = () => {
+        confirmBtn.removeEventListener('click', handleConfirm);
+        cancelBtn.removeEventListener('click', handleCancel);
+      };
+
+      confirmBtn.addEventListener('click', handleConfirm);
+      cancelBtn.addEventListener('click', handleCancel);
+    }
+
+    function renderPageAutorizacao() {
+      const container = document.getElementById('clientesListaAutorizacao');
+      const clients = allClients.filter(c => c.status === 'orcamento_enviado');
+
+      if (clients.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">?</div><div class="empty-state-text">Nenhum orçamento enviado</div></div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      clients.forEach(client => {
+        container.appendChild(createCardAutorizacao(client));
+      });
+    }
+
+    function createCardAutorizacao(client) {
+      const card = document.createElement('div');
+      card.className = 'client-card';
+
+      const orcado = parseFloat(client.valor_orcamento) || 0;
+      const gasto = parseFloat(client.valor_gasto) || 0;
+      const lucro = orcado - gasto;
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <h4 class="card-title">${escape(client.nome_cliente)}</h4>
+            <p class="card-subtitle">R$ ${orcado.toFixed(2)}</p>
+          </div>
+          <span class="tech-badge">OS: ${client.ordem_servico}</span>
+        </div>
+        <div class="card-content">
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Equipamento</div>
+              <div class="content-value">${escape(client.equipamento)}</div>
+            </div>
+          </div>
+          <div class="content-row">
+            <div>
+              <div class="content-label">Modelo</div>
+              <div class="content-value">${escape(client.modelo)}</div>
+            </div>
+            <div>
+              <div class="content-label">Telefone</div>
+              <div class="content-value">${escape(client.telefone)}</div>
+            </div>
+          </div>
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Defeito</div>
+              <div class="content-value defeito-negrito">${escape(client.defeito)}</div>
+            </div>
+          </div>
+          <div class="content-row">
+            <div>
+              <div class="content-label">Orçado</div>
+              <div class="content-value">R$ ${orcado.toFixed(2)}</div>
+            </div>
+            <div>
+              <div class="content-label">Gasto</div>
+              <div class="content-value">R$ ${gasto.toFixed(2)}</div>
+            </div>
+          </div>
+          ${lucro >= 0 ? `<div class="profit-box"><div class="profit-label">Lucro</div><div class="profit-value">R$ ${lucro.toFixed(2)}</div></div>` : `<div class="profit-box" style="background: #ffcdd2; border-color: #ef5350;"><div class="profit-label" style="color: #c62828;">Prejuízo</div><div class="profit-value" style="color: #c62828;">R$ ${Math.abs(lucro).toFixed(2)}</div></div>`}
+          <div class="action-buttons">
+            <button class="btn btn-success" onclick="autorizar('${client.__backendId}')">? Autorizar</button>
+            <button class="btn btn-danger" onclick="rejeitar('${client.__backendId}')">? Rejeitar</button>
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    async function autorizar(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      const result = await window.dataSdk.update({
+        ...client,
+        status: 'autorizado',
+        data_autorizacao: new Date().toISOString()
+      });
+
+      if (result.isOk) {
+        showNotification('? Conserto autorizado!', 'success');
+      }
+    }
+
+    async function rejeitar(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      if (await showConfirmDialog('Rejeitar este orçamento?')) {
+        const result = await window.dataSdk.update({
+          ...client,
+          status: 'nao_autorizado',
+          is_rejected: 'true'
+        });
+
+        if (result.isOk) {
+          showNotification('? Orçamento rejeitado - Aguardando entrega', 'success');
+          goToPage('rejeitados');
+        }
+      }
+    }
+
+    function renderPageRejeitados() {
+      const container = document.getElementById('clientesListaRejeitados');
+      const clients = allClients.filter(c => c.status === 'nao_autorizado' && c.is_rejected === 'true');
+
+      if (clients.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">?</div><div class="empty-state-text">Nenhum cliente rejeitado</div></div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      clients.forEach(client => {
+        container.appendChild(createCardRejeitados(client));
+      });
+    }
+
+    function createCardRejeitados(client) {
+      const card = document.createElement('div');
+      card.className = 'client-card';
+
+      const orcado = parseFloat(client.valor_orcamento) || 0;
+      const gasto = parseFloat(client.valor_gasto) || 0;
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <h4 class="card-title">${escape(client.nome_cliente)}</h4>
+            <p class="card-subtitle">${escape(client.telefone)}</p>
+          </div>
+          <span class="tech-badge">OS: ${client.ordem_servico}</span>
+        </div>
+        <div class="card-content">
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Equipamento</div>
+              <div class="content-value">${escape(client.equipamento)}</div>
+            </div>
+          </div>
+          <div class="content-row">
+            <div>
+              <div class="content-label">Modelo</div>
+              <div class="content-value">${escape(client.modelo)}</div>
+            </div>
+            <div>
+              <div class="content-label">Orçado</div>
+              <div class="content-value">R$ ${orcado.toFixed(2)}</div>
+            </div>
+          </div>
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Defeito</div>
+              <div class="content-value defeito-negrito">${escape(client.defeito)}</div>
+            </div>
+          </div>
+          <div class="obs-box">
+            <label class="form-label">?? Funcionário *</label>
+            <div class="funcionario-flex-group">
+              <select class="funcionario-rejeitado-select">
+                <option value="">Selecione...</option>
+              </select>
+              <input type="text" class="funcionario-rejeitado-custom uppercase-field" placeholder="Nome" style="display: none;">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-success" onclick="salvarDevolucaoRejeitado('${client.__backendId}')">?? Entregar</button>
+            <button class="btn btn-warning" onclick="descartarEquipamento('${client.__backendId}')">??? Descartar</button>
+          </div>
+        </div>
+      `;
+
+      const card2 = card.cloneNode(true);
+      const selectEl = card2.querySelector('.funcionario-rejeitado-select');
+      const inputEl = card2.querySelector('.funcionario-rejeitado-custom');
+      
+      EMPLOYEES.forEach(emp => {
+        const opt = document.createElement('option');
+        opt.value = emp;
+        opt.textContent = emp;
+        if (client.funcionario_entrega === emp) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+      
+      const customOpt = document.createElement('option');
+      customOpt.value = 'custom';
+      customOpt.textContent = '? Outro...';
+      selectEl.appendChild(customOpt);
+
+      selectEl.addEventListener('change', () => {
+        if (selectEl.value === 'custom') {
+          inputEl.style.display = 'block';
+          inputEl.focus();
+        } else {
+          inputEl.style.display = 'none';
+          inputEl.value = '';
+        }
+      });
+
+      return card2;
+    }
+
+    async function salvarDevolucaoRejeitado(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      const card = event.target.closest('.client-card');
+      const selectEl = card.querySelector('.funcionario-rejeitado-select');
+      const customEl = card.querySelector('.funcionario-rejeitado-custom');
+      
+      let funcionario = '';
+      if (selectEl.value === 'custom') {
+        funcionario = customEl.value.trim().toUpperCase();
+      } else {
+        funcionario = selectEl.value.trim();
+      }
+
+      if (!funcionario) {
+        showNotification('?? Informe o funcionário!', 'error');
+        return;
+      }
+
+      const result = await window.dataSdk.update({
+        ...client,
+        funcionario_entrega: funcionario,
+        data_entrega: new Date().toISOString(),
+        status: 'entregue',
+        is_rejected: 'true',
+        is_discarded: ''
+      });
+
+      if (result.isOk) {
+        showNotification('? Cliente movido para Entregues!', 'success');
+        goToPage('entregues');
+      }
+    }
+
+    async function descartarEquipamento(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      const card = event.target.closest('.client-card');
+      const selectEl = card.querySelector('.funcionario-rejeitado-select');
+      const customEl = card.querySelector('.funcionario-rejeitado-custom');
+      
+      let funcionario = '';
+      if (selectEl.value === 'custom') {
+        funcionario = customEl.value.trim().toUpperCase();
+      } else {
+        funcionario = selectEl.value.trim();
+      }
+
+      if (!funcionario) {
+        showNotification('?? Informe o funcionário!', 'error');
+        return;
+      }
+
+      if (await showConfirmDialog('Confirmar descarte?')) {
+        const result = await window.dataSdk.update({
+          ...client,
+          funcionario_entrega: funcionario,
+          data_entrega: new Date().toISOString(),
+          status: 'entregue',
+          is_rejected: 'true',
+          is_discarded: 'true'
+        });
+
+        if (result.isOk) {
+          showNotification('??? Equipamento descartado!', 'success');
+          goToPage('entregues');
+        }
+      }
+    }
+
+    function renderPageConserto() {
+      const container = document.getElementById('clientesListaConserto');
+      const clients = allClients.filter(c => c.status === 'autorizado');
+
+      if (clients.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">??</div><div class="empty-state-text">Nenhum cliente em conserto</div></div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      clients.forEach(client => {
+        container.appendChild(createCardConserto(client));
+      });
+    }
+
+    function createCardConserto(client) {
+      const card = document.createElement('div');
+      card.className = 'client-card';
+
+      const orcado = parseFloat(client.valor_orcamento) || 0;
+      const gasto = parseFloat(client.valor_gasto) || 0;
+      const lucro = orcado - gasto;
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <h4 class="card-title">${escape(client.nome_cliente)}</h4>
+            <p class="card-subtitle">${escape(client.telefone)}</p>
+          </div>
+          <span class="tech-badge">OS: ${client.ordem_servico}</span>
+        </div>
+        <div class="card-content">
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Equipamento</div>
+              <div class="content-value">${escape(client.equipamento)}</div>
+            </div>
+          </div>
+          <div class="content-row">
+            <div>
+              <div class="content-label">Modelo</div>
+              <div class="content-value">${escape(client.modelo)}</div>
+            </div>
+            <div>
+              <div class="content-label">Valor</div>
+              <div class="content-value">R$ ${orcado.toFixed(2)}</div>
+            </div>
+          </div>
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Defeito</div>
+              <div class="content-value defeito-negrito">${escape(client.defeito)}</div>
+            </div>
+          </div>
+          <div class="content-row full">
+            <div style="display: -webkit-flex; display: -moz-flex; display: flex; gap: 8px; font-size: 10px;">
+              <span>Orçado: R$ ${orcado.toFixed(2)}</span>
+              <span>Lucro: ${lucro >= 0 ? 'R$' : '-R$'} ${Math.abs(lucro).toFixed(2)}</span>
+            </div>
+          </div>
+          <div class="obs-box">
+            <label class="form-label">????? Técnico</label>
+            <select class="tecnico-conserto" style="font-size: 11px; padding: 6px; width: 100%;" data-tech-select="true">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="obs-box">
+            <label class="form-label">?? Observações</label>
+            <textarea class="obs-conserto uppercase-field" placeholder="Detalhes..." rows="2" style="font-size: 11px; padding: 6px; width: 100%;">${client.observacoes || ''}</textarea>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-primary" onclick="salvarObservacoes('${client.__backendId}')">?? Salvar</button>
+            <button class="btn btn-success" onclick="finalizarConserto('${client.__backendId}')">? Finalizar</button>
+          </div>
+        </div>
+      `;
+
+      const card2 = card.cloneNode(true);
+      const techSelect = card2.querySelector('.tecnico-conserto');
+      TECHNICIANS.forEach(tech => {
+        const opt = document.createElement('option');
+        opt.value = tech;
+        opt.textContent = tech;
+        if (client.tecnico_conserto === tech) opt.selected = true;
+        techSelect.appendChild(opt);
+      });
+
+      return card2;
+    }
+
+    async function salvarObservacoes(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      const card = event.target.closest('.client-card');
+      const obs = card.querySelector('.obs-conserto').value.toUpperCase();
+      const tecnico = card.querySelector('.tecnico-conserto').value;
+
+      const result = await window.dataSdk.update({
+        ...client,
+        observacoes: obs,
+        tecnico_conserto: tecnico
+      });
+
+      if (result.isOk) {
+        showNotification('?? Salvo', 'success');
+      }
+    }
+
+    async function finalizarConserto(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      const card = event.target.closest('.client-card');
+      const tecnico = card.querySelector('.tecnico-conserto').value;
+
+      const result = await window.dataSdk.update({
+        ...client,
+        status: 'aguardando_entrega',
+        data_saida: new Date().toISOString(),
+        tecnico_conserto: tecnico
+      });
+
+      if (result.isOk) {
+        showNotification('? Pronto para entrega!', 'success');
+      }
+    }
+
+    function renderPageEntrega() {
+      const container = document.getElementById('clientesListaEntrega');
+      const clients = allClients.filter(c => c.status === 'aguardando_entrega');
+
+      if (clients.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">??</div><div class="empty-state-text">Nenhum cliente aguardando</div></div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      clients.forEach(client => {
+        container.appendChild(createCardEntrega(client));
+      });
+    }
+
+    function createCardEntrega(client) {
+      const card = document.createElement('div');
+      card.className = 'client-card';
+
+      const orcado = parseFloat(client.valor_orcamento) || 0;
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <h4 class="card-title">${escape(client.nome_cliente)}</h4>
+            <p class="card-subtitle">${escape(client.telefone)}</p>
+          </div>
+          <span class="tech-badge">OS: ${client.ordem_servico}</span>
+        </div>
+        <div class="card-content">
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Equipamento</div>
+              <div class="content-value">${escape(client.equipamento)}</div>
+            </div>
+          </div>
+          <div class="content-row">
+            <div>
+              <div class="content-label">Modelo</div>
+              <div class="content-value">${escape(client.modelo)}</div>
+            </div>
+            <div>
+              <div class="content-label">Valor</div>
+              <div class="content-value">R$ ${orcado.toFixed(2)}</div>
+            </div>
+          </div>
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Defeito</div>
+              <div class="content-value defeito-negrito">${escape(client.defeito)}</div>
+            </div>
+          </div>
+          ${client.tecnico_conserto ? `<div class="content-row full" style="margin-bottom: 4px;"><div><div class="content-label">Técnico</div><div class="content-value">${escape(client.tecnico_conserto)}</div></div></div>` : ''}
+          <div class="obs-box">
+            <label class="form-label">?? Funcionário *</label>
+            <div class="funcionario-flex-group">
+              <select class="funcionario-entrega-select">
+                <option value="">Selecione...</option>
+              </select>
+              <input type="text" class="funcionario-entrega-custom uppercase-field" placeholder="Nome" style="display: none;">
+            </div>
+          </div>
+          <button class="btn btn-success" style="width: 100%;" onclick="entregar('${client.__backendId}')">?? Entregar</button>
+        </div>
+      `;
+
+      const card2 = card.cloneNode(true);
+      const selectEl = card2.querySelector('.funcionario-entrega-select');
+      const inputEl = card2.querySelector('.funcionario-entrega-custom');
+      
+      EMPLOYEES.forEach(emp => {
+        const opt = document.createElement('option');
+        opt.value = emp;
+        opt.textContent = emp;
+        if (client.funcionario_entrega === emp) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+      
+      const customOpt = document.createElement('option');
+      customOpt.value = 'custom';
+      customOpt.textContent = '? Outro...';
+      selectEl.appendChild(customOpt);
+
+      selectEl.addEventListener('change', () => {
+        if (selectEl.value === 'custom') {
+          inputEl.style.display = 'block';
+          inputEl.focus();
+        } else {
+          inputEl.style.display = 'none';
+          inputEl.value = '';
+        }
+      });
+
+      return card2;
+    }
+
+    async function entregar(backendId) {
+      const client = allClients.find(c => c.__backendId === backendId);
+      if (!client) return;
+
+      const card = event.target.closest('.client-card');
+      const selectEl = card.querySelector('.funcionario-entrega-select');
+      const customEl = card.querySelector('.funcionario-entrega-custom');
+      
+      let funcionario = '';
+      if (selectEl.value === 'custom') {
+        funcionario = customEl.value.trim().toUpperCase();
+      } else {
+        funcionario = selectEl.value.trim();
+      }
+
+      if (!funcionario) {
+        showNotification('?? Informe o funcionário!', 'error');
+        return;
+      }
+
+      const result = await window.dataSdk.update({
+        ...client,
+        status: 'entregue',
+        funcionario_entrega: funcionario,
+        data_entrega: new Date().toISOString(),
+        is_rejected: '',
+        is_discarded: ''
+      });
+
+      if (result.isOk) {
+        showNotification('?? Entregue!', 'success');
+      }
+    }
+
+    function renderPageEntregues() {
+      const container = document.getElementById('clientesListaEntregues');
+      const clients = allClients.filter(c => c.status === 'entregue');
+
+      if (clients.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">??</div><div class="empty-state-text">Nenhum cliente entregue</div></div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      clients.forEach(client => {
+        container.appendChild(createCardEntregues(client));
+      });
+    }
+
+    function createCardEntregues(client) {
+      const card = document.createElement('div');
+      card.className = 'client-card';
+
+      const orcado = parseFloat(client.valor_orcamento) || 0;
+      const gasto = parseFloat(client.valor_gasto) || 0;
+      const lucro = orcado - gasto;
+      const isRejected = client.is_rejected === 'true' || client.is_rejected === true;
+      const isDiscarded = client.is_discarded === 'true' || client.is_discarded === true;
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-header-title-row">
+              <h4 class="card-title">${escape(client.nome_cliente)}</h4>
+              ${isRejected ? '<span class="status-badge status-rejected">?</span>' : ''}
+              ${isDiscarded ? '<span class="status-badge status-discarded">???</span>' : ''}
+            </div>
+            <p class="card-subtitle">OS: ${client.ordem_servico}</p>
+          </div>
+          <span class="status-badge status-delivered">Entregue</span>
+        </div>
+        <div class="card-content">
+          ${isDiscarded ? '<div class="discarded-alert">?? DESCARTADO</div>' : ''}
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Equipamento</div>
+              <div class="content-value">${escape(client.equipamento)}</div>
+            </div>
+          </div>
+          <div class="content-row">
+            <div>
+              <div class="content-label">Modelo</div>
+              <div class="content-value">${escape(client.modelo)}</div>
+            </div>
+            <div>
+              <div class="content-label">Valor</div>
+              <div class="content-value">R$ ${orcado.toFixed(2)}</div>
+            </div>
+          </div>
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Defeito</div>
+              <div class="content-value defeito-negrito">${escape(client.defeito)}</div>
+            </div>
+          </div>
+          <div class="content-row">
+            <div>
+              <div class="content-label">Lucro</div>
+              <div class="content-value" style="color: ${lucro >= 0 ? '#43a047' : '#e53935'}; font-weight: 700;">${lucro >= 0 ? 'R$' : '-R$'} ${Math.abs(lucro).toFixed(2)}</div>
+            </div>
+            <div>
+              <div class="content-label">Entregue por</div>
+              <div class="content-value">${escape(client.funcionario_entrega || '-')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderPageAnalise() {
+      const clientesComValor = allClients.filter(c => ['autorizado', 'aguardando_entrega', 'entregue'].includes(c.status) && c.valor_orcamento && c.is_rejected !== 'true' && c.tecnico_conserto);
+
+      const tecnicoStats = {};
+      clientesComValor.forEach(c => {
+        const tecnico = c.tecnico_conserto || 'Sem técnico';
+        if (!tecnicoStats[tecnico]) {
+          tecnicoStats[tecnico] = {
+            totalOrcado: 0,
+            totalGasto: 0,
+            totalLucro: 0,
+            quantidade: 0,
+            clientes: []
+          };
+        }
+        const orcado = parseFloat(c.valor_orcamento) || 0;
+        const gasto = parseFloat(c.valor_gasto) || 0;
+        const lucro = orcado - gasto;
+
+        tecnicoStats[tecnico].totalOrcado += orcado;
+        tecnicoStats[tecnico].totalGasto += gasto;
+        tecnicoStats[tecnico].totalLucro += lucro;
+        tecnicoStats[tecnico].quantidade += 1;
+        tecnicoStats[tecnico].clientes.push(c);
+      });
+
+      const totalGeralDiv = document.getElementById('totalGeralTop');
+      const totalFaturado = Object.values(tecnicoStats).reduce((sum, t) => sum + t.totalOrcado, 0);
+      const totalGasto = Object.values(tecnicoStats).reduce((sum, t) => sum + t.totalGasto, 0);
+      const lucroTotal = totalFaturado - totalGasto;
+      const margemTotal = totalFaturado > 0 ? ((lucroTotal / totalFaturado) * 100).toFixed(1) : '0';
+
+      totalGeralDiv.innerHTML = `
+        <div class="stat-card" style="border-left: 5px solid #667eea;">
+          <div class="stat-label">????? Técnicos Ativos</div>
+          <div class="stat-value" style="color: #667eea;">${Object.keys(tecnicoStats).length}</div>
+        </div>
+        <div class="stat-card" style="border-left: 5px solid #f57c00;">
+          <div class="stat-label">?? Faturamento Total</div>
+          <div class="stat-value" style="color: #f57c00;">R$ ${totalFaturado.toFixed(2)}</div>
+        </div>
+        <div class="stat-card" style="border-left: 5px solid ${lucroTotal >= 0 ? '#43a047' : '#e53935'};">
+          <div class="stat-label">?? Lucro Líquido</div>
+          <div class="stat-value" style="color: ${lucroTotal >= 0 ? '#43a047' : '#e53935'};">R$ ${lucroTotal.toFixed(2)}</div>
+          <div style="font-size: 12px; color: #90a4ae; margin-top: 8px;">Margem: ${margemTotal}%</div>
+        </div>
+      `;
+
+      const tabelaTecnicos = document.getElementById('tabelaTecnicos');
+      const tabelaFooter = document.getElementById('tabelaTecnicosFooter');
+
+      if (Object.keys(tecnicoStats).length > 0) {
+        let totalOrcadoGeral = 0;
+        let totalGastoGeral = 0;
+        let totalLucroGeral = 0;
+        let totalQuantidade = 0;
+
+        const rows = Object.entries(tecnicoStats)
+          .sort((a, b) => b[1].totalLucro - a[1].totalLucro)
+          .map(([tecnico, stats]) => {
+            const margem = stats.totalOrcado > 0 ? ((stats.totalLucro / stats.totalOrcado) * 100).toFixed(1) : '0';
+            const rendimentoMedio = stats.totalOrcado / stats.quantidade;
+
+            totalOrcadoGeral += stats.totalOrcado;
+            totalGastoGeral += stats.totalGasto;
+            totalLucroGeral += stats.totalLucro;
+            totalQuantidade += stats.quantidade;
+
+            return `
+              <tr>
+                <td><strong>????? ${escape(tecnico)}</strong></td>
+                <td style="text-align: center;"><strong>${stats.quantidade}</strong></td>
+                <td>R$ ${stats.totalOrcado.toFixed(2)}</td>
+                <td>R$ ${stats.totalGasto.toFixed(2)}</td>
+                <td style="color: ${stats.totalLucro >= 0 ? '#43a047' : '#e53935'}; font-weight: 700;">R$ ${stats.totalLucro.toFixed(2)}</td>
+                <td style="color: ${stats.totalLucro >= 0 ? '#43a047' : '#e53935'}; font-weight: 700;">${margem}%</td>
+                <td>R$ ${rendimentoMedio.toFixed(2)}</td>
+              </tr>
+            `;
+          }).join('');
+
+        tabelaTecnicos.innerHTML = rows;
+
+        const margemGeral = totalOrcadoGeral > 0 ? ((totalLucroGeral / totalOrcadoGeral) * 100).toFixed(1) : '0';
+        const rendimentoMedioGeral = totalOrcadoGeral / totalQuantidade;
+        tabelaFooter.innerHTML = `
+          <tr>
+            <td colspan="1" style="text-align: right; font-weight: 700;">TOTAL GERAL:</td>
+            <td style="text-align: center; font-weight: 700;">${totalQuantidade}</td>
+            <td>R$ ${totalOrcadoGeral.toFixed(2)}</td>
+            <td>R$ ${totalGastoGeral.toFixed(2)}</td>
+            <td style="color: ${totalLucroGeral >= 0 ? '#43a047' : '#e53935'}; font-weight: 700;">R$ ${totalLucroGeral.toFixed(2)}</td>
+            <td style="color: ${totalLucroGeral >= 0 ? '#43a047' : '#e53935'}; font-weight: 700;">${margemGeral}%</td>
+            <td>R$ ${rendimentoMedioGeral.toFixed(2)}</td>
+          </tr>
+        `;
+      } else {
+        tabelaTecnicos.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #999;">Nenhum dado disponível</td></tr>';
+        tabelaFooter.innerHTML = '';
+      }
+    }
+
+    function exportToCSV() {
+      const headers = ['OS', 'Cliente', 'Telefone', 'Equipamento', 'Modelo', 'Defeito', 'Danos Visíveis', 'Data Entrada', 'Status', 'Orçado', 'Valor Gasto', 'Lucro', 'Técnico Orçamento', 'Técnico Conserto', 'Funcionário Entrega'];
+      const rows = allClients.filter(c => c.status !== 'nao_autorizado' || c.is_rejected === 'true').map(c => {
+        const orcado = parseFloat(c.valor_orcamento) || 0;
+        const gasto = parseFloat(c.valor_gasto) || 0;
+        const lucro = orcado - gasto;
+        return [
+          c.ordem_servico,
+          c.nome_cliente,
+          c.telefone,
+          c.equipamento,
+          c.modelo,
+          c.defeito,
+          c.danos || '',
+          formatDate(c.data_entrada),
+          c.status || 'Aguardando',
+          orcado.toFixed(2),
+          gasto.toFixed(2),
+          lucro.toFixed(2),
+          c.tecnico_orcamento || '',
+          c.tecnico_conserto || '',
+          c.funcionario_entrega || ''
+        ];
+      });
+
+      let csv = headers.join(',') + '\n';
+      rows.forEach(row => {
+        csv += row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',') + '\n';
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `relatorio_${new Date().getTime()}.csv`;
+      link.click();
+      showNotification('?? CSV exportado!', 'success');
+    }
+
+    function exportToExcel() {
+      const headers = ['OS', 'Cliente', 'Telefone', 'Equipamento', 'Modelo', 'Defeito', 'Danos Visíveis', 'Data Entrada', 'Status', 'Orçado', 'Valor Gasto', 'Lucro', 'Técnico Orçamento', 'Técnico Conserto', 'Funcionário Entrega'];
+      const rows = allClients.filter(c => c.status !== 'nao_autorizado' || c.is_rejected === 'true').map(c => {
+        const orcado = parseFloat(c.valor_orcamento) || 0;
+        const gasto = parseFloat(c.valor_gasto) || 0;
+        const lucro = orcado - gasto;
+        return [
+          c.ordem_servico,
+          c.nome_cliente,
+          c.telefone,
+          c.equipamento,
+          c.modelo,
+          c.defeito,
+          c.danos || '',
+          formatDate(c.data_entrada),
+          c.status || 'Aguardando',
+          orcado.toFixed(2),
+          gasto.toFixed(2),
+          lucro.toFixed(2),
+          c.tecnico_orcamento || '',
+          c.tecnico_conserto || '',
+          c.funcionario_entrega || ''
+        ];
+      });
+
+      let html = '<table border="1"><thead><tr>';
+      headers.forEach(h => html += `<th>${h}</th>`);
+      html += '</tr></thead><tbody>';
+      rows.forEach(row => {
+        html += '<tr>';
+        row.forEach(cell => html += `<td>${cell}</td>`);
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+
+      const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `relatorio_${new Date().getTime()}.xls`;
+      link.click();
+      showNotification('?? Excel exportado!', 'success');
+    }
+
+    function exportToJSON() {
+      const data = {
+        exportDate: new Date().toISOString(),
+        totalClientes: allClients.filter(c => c.status !== 'nao_autorizado' || c.is_rejected === 'true').length,
+        clientes: allClients.filter(c => c.status !== 'nao_autorizado' || c.is_rejected === 'true')
+      };
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `relatorio_${new Date().getTime()}.json`;
+      link.click();
+      showNotification('?? JSON exportado!', 'success');
+    }
+
+    function autoDownloadBackupExcel() {
+      const msgDiv = document.getElementById('backupAutoMessage');
+      msgDiv.style.display = 'block';
+      
+      setTimeout(() => {
+        exportToExcel();
+        saveBackup('Excel', allClients.filter(c => c.status !== 'nao_autorizado' || c.is_rejected === 'true').length);
+        
+        setTimeout(() => {
+          msgDiv.style.display = 'none';
+        }, 3000);
+      }, 500);
+    }
+
+    function exportBackupCSV() {
+      exportToCSV();
+      saveBackup('CSV', allClients.filter(c => c.status !== 'nao_autorizado' || c.is_rejected === 'true').length);
+    }
+
+    function exportBackupJSON() {
+      exportToJSON();
+      saveBackup('JSON', allClients.filter(c => c.status !== 'nao_autorizado' || c.is_rejected === 'true').length);
+    }
+
+    function goToPage(tabName) {
+      document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+
+      const btn = document.querySelector(`[data-tab="${tabName}"]`);
+      if (btn) btn.classList.add('active');
+
+      const page = document.getElementById(`page-${tabName}`);
+      if (page) page.classList.add('active');
+    }
+
+    function renderSearchPage(query) {
+      const container = document.getElementById('clientesListaPesquisa');
+      const infoDiv = document.getElementById('searchInfo');
+
+      if (!query.trim()) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">??</div><div class="empty-state-text">Digite para pesquisar</div></div>`;
+        infoDiv.textContent = '';
+        return;
+      }
+
+      const results = allClients.filter(c =>
+        c.nome_cliente.toLowerCase().includes(query) ||
+        (c.ordem_servico && c.ordem_servico.toLowerCase().includes(query))
+      );
+
+      infoDiv.textContent = `${results.length} resultado(s) encontrado(s)`;
+
+      if (results.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">?</div><div class="empty-state-text">Nenhum cliente encontrado</div></div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      results.forEach(client => {
+        container.appendChild(createCardPesquisa(client));
+      });
+    }
+
+    function createCardPesquisa(client) {
+      const card = document.createElement('div');
+      card.className = 'client-card';
+
+      const statusMap = {
+        'aguardando_orcamento': { badge: 'status-pending', text: 'Aguardando' },
+        'orcamento_enviado': { badge: 'status-sent', text: 'Enviado' },
+        'autorizado': { badge: 'status-authorized', text: 'Autorizado' },
+        'nao_autorizado': { badge: 'status-rejected', text: 'Rejeitado' },
+        'aguardando_entrega': { badge: 'status-ready', text: 'Pronto' },
+        'entregue': { badge: 'status-delivered', text: 'Entregue' }
+      };
+
+      const status = statusMap[client.status] || { badge: 'status-pending', text: 'Não Especificado' };
+      const orcado = parseFloat(client.valor_orcamento) || 0;
+      const isRejected = client.is_rejected === 'true' || client.is_rejected === true;
+      const isDiscarded = client.is_discarded === 'true' || client.is_discarded === true;
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-header-title-row">
+              <h4 class="card-title">${escape(client.nome_cliente)}</h4>
+              ${isRejected ? '<span class="status-badge status-rejected">?</span>' : ''}
+              ${isDiscarded ? '<span class="status-badge status-discarded">???</span>' : ''}
+            </div>
+            <p class="card-subtitle">${escape(client.telefone)}</p>
+          </div>
+          <span class="tech-badge">OS: ${client.ordem_servico}</span>
+        </div>
+        <div class="card-content">
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Equipamento</div>
+              <div class="content-value">${escape(client.equipamento)}</div>
+            </div>
+          </div>
+          <div class="content-row">
+            <div>
+              <div class="content-label">Modelo</div>
+              <div class="content-value">${escape(client.modelo)}</div>
+            </div>
+            <div>
+              <div class="content-label">Telefone</div>
+              <div class="content-value">${escape(client.telefone)}</div>
+            </div>
+          </div>
+          <div class="content-row full" style="margin-bottom: 4px;">
+            <div>
+              <div class="content-label">Defeito</div>
+              <div class="content-value defeito-negrito">${escape(client.defeito)}</div>
+            </div>
+          </div>
+          <div class="content-row full" style="margin-bottom: 0; margin-top: 4px;">
+            <div style="display: -webkit-flex; display: -moz-flex; display: flex; gap: 4px; -webkit-align-items: center; -moz-align-items: center; align-items: center; font-size: 10px;">
+              <span class="date-badge">?? ${formatDate(client.data_entrada)}</span>
+              <span class="status-badge ${status.badge}">${status.text}</span>
+              ${orcado ? `<span style="color: #f57c00; font-weight: 600;">R$ ${orcado.toFixed(2)}</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+
+      return card;
+    }
+
+    document.querySelectorAll('.tab-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        goToPage(btn.dataset.tab);
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      renderSearchPage(e.target.value.toLowerCase());
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+
+    document.getElementById('techBtn').addEventListener('click', () => {
+      document.getElementById('techModal').classList.add('active');
+      renderTechList();
+    });
+
+    document.getElementById('techModalClose').addEventListener('click', () => {
+      document.getElementById('techModal').classList.remove('active');
+    });
+
+    document.getElementById('addTechBtn').addEventListener('click', () => {
+      const input = document.getElementById('newTechInput');
+      const name = input.value.trim();
+      if (!name) {
+        showNotification('?? Digite o nome do técnico!', 'error');
+        return;
+      }
+      if (addTechnician(name)) {
+        input.value = '';
+        showNotification(`? ${name} adicionado!`, 'success');
+        renderPageAutorizacao();
+        renderPageConserto();
+      } else {
+        showNotification('?? Técnico já existe!', 'error');
+      }
+    });
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allClients = data || [];
+        usedOrders.clear();
+        allClients.forEach(c => {
+          if (c.ordem_servico) {
+            usedOrders.add(c.ordem_servico);
+          }
+        });
+        renderAllPages();
+      }
+    };
+
+    async function initializeApp() {
+      const result = await window.dataSdk.init(dataHandler);
+      if (!result.isOk) {
+        console.error('SDK init failed');
+      }
+    }
+
+    window.elementSdk.init({
+      defaultConfig: {},
+      onConfigChange: async () => {},
+      mapToCapabilities: () => ({ recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined }),
+      mapToEditPanelValues: () => new Map([])
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cfd908e417658aa',t:'MTc3MTQxODEzMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "COLE_AQUI_SUA_URL";
+const SUPABASE_KEY = "COLE_AQUI_SUA_ANON_KEY";
+
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
+</body>
+</html>
